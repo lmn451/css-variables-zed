@@ -11,6 +11,7 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
 
@@ -51,6 +52,14 @@ jobs:
 
       - name: Build WASM
         run: ./scripts/build_wasm.sh
+
+      - name: Upload WASM for reproducibility diagnosis
+        uses: actions/upload-artifact@v7
+        with:
+          name: wasm-${{ matrix.os }}
+          path: target/wasm32-wasip2/release/zed_css_variables.wasm
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Run integration tests
         run: ./test_extension.sh
