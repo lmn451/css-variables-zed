@@ -27,7 +27,7 @@ Use `scripts/zed_extension_release.py` from the repo root.
 Bump files only:
 
 ```bash
-python3 /Users/applesucks/.codex/skills/zed-extension-release/scripts/zed_extension_release.py 0.0.9 \
+python3 skills/zed-extension-release/scripts/zed_extension_release.py 0.0.9 \
   --note "Fix Vue file issue" \
   --note "Improve hover descriptions"
 ```
@@ -35,7 +35,7 @@ python3 /Users/applesucks/.codex/skills/zed-extension-release/scripts/zed_extens
 Full release (build + tests + commit + tag + push):
 
 ```bash
-python3 /Users/applesucks/.codex/skills/zed-extension-release/scripts/zed_extension_release.py 0.0.9 \
+python3 skills/zed-extension-release/scripts/zed_extension_release.py 0.0.9 \
   --notes-file release-notes.txt \
   --build \
   --run-tests \
@@ -51,7 +51,7 @@ python3 /Users/applesucks/.codex/skills/zed-extension-release/scripts/zed_extens
 - Updates README `### Latest: vX.Y.Z` if present.
 - Updates release checklist/version fields in `PUBLISHING.md` if present.
 - Updates hardcoded version checks in release tests when present (e.g., `test_extension.sh`, `.github/workflows/test.yml`).
-- `--build` uses the pinned stable toolchain and runs `scripts/build_wasm.sh`, which preserves caller flags and remaps repository and Cargo registry paths for deterministic output, then copies the result to `extension.wasm`.
-- `--run-tests` runs `cargo test --locked --lib`, `./test_extension.sh`, and `./test_clean_install.sh`. The integration test canonically compares the tracked WASM, ignoring only platform-specific `name` metadata, and fails on meaningful mismatch.
+- `--build` uses the pinned stable toolchain and runs `scripts/build_wasm.sh`, which preserves caller flags and remaps local compiler paths and generates the ignored `extension.wasm` artifact. The binary is not staged or committed.
+- `--run-tests` runs `cargo test --locked --lib`, `./test_extension.sh`, and `./test_clean_install.sh`. The integration and clean-install tests build from current sources and validate the generated artifact.
 - `--commit` fails on unrelated changes unless `--allow-dirty` is used.
 - `--tag` creates `v<version>`; `--push` pushes commit + tag to `origin` (override with `--remote`).

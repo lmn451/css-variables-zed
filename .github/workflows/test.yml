@@ -26,7 +26,7 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.97.1
+          toolchain: 1.101.0
           targets: wasm32-wasip2
           components: rustfmt, clippy
 
@@ -39,7 +39,7 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', '**/Cargo.lock') }}
 
       - name: Check formatting and lints
         run: |
@@ -48,9 +48,6 @@ jobs:
 
       - name: Run Rust tests
         run: cargo test --locked --lib
-
-      - name: Build WASM
-        run: ./scripts/build_wasm.sh
 
       - name: Run integration tests
         run: ./test_extension.sh

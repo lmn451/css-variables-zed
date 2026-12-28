@@ -11,6 +11,9 @@ NC='\033[0m'
 
 echo -e "${YELLOW}🧪 Simulating clean installation test...${NC}\n"
 
+# Produce the artifact from the current sources even when run standalone.
+./scripts/build_wasm.sh
+
 # Create temporary test directory
 mkdir -p .context
 TEST_DIR=$(mktemp -d "$PWD/.context/clean-install.XXXXXX")

@@ -155,10 +155,8 @@ def ensure_repo_files() -> None:
 
 def build_wasm() -> None:
     run(["./scripts/build_wasm.sh"])
-    built = ROOT / "target" / "wasm32-wasip2" / "release" / "zed_css_variables.wasm"
-    if not built.exists():
-        die("build succeeded but wasm file not found")
-    (ROOT / "extension.wasm").write_bytes(built.read_bytes())
+    if not (ROOT / "extension.wasm").exists():
+        die("build succeeded but generated wasm file not found")
 
 
 def run_tests() -> None:
@@ -276,9 +274,6 @@ def main() -> None:
 
     if args.build:
         build_wasm()
-        wasm_path = ROOT / "extension.wasm"
-        if wasm_path.exists():
-            changed_files.append(wasm_path)
 
     if args.run_tests:
         run_tests()
