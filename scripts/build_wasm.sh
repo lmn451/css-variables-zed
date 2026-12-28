@@ -15,4 +15,5 @@ RUST_COMMIT="$(rustc -vV | sed -n 's/^commit-hash: //p')"
 test -n "$RUST_COMMIT"
 export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${REPO_ROOT}=/workspace --remap-path-prefix=${CARGO_HOME}=/cargo --remap-path-prefix=${RUST_SYSROOT}/lib/rustlib/src/rust=/rustc/${RUST_COMMIT}"
 
-cargo build --locked --release --target wasm32-wasip2
+# Keep code partitioning independent of host parallelism and crate ordering.
+CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo build --locked --release --target wasm32-wasip2
