@@ -1,7 +1,7 @@
 # Dependency migration notes
 
 Baseline: `432ff5492ef783a9ba99431848ed21e69a8a986a` on the default branch.
-The migration uses stable Rust 1.97.1. `Cargo.lock` records the complete resolved
+This document records the historical dependency migration on stable Rust 1.97.1. The current toolchain is pinned in `rust-toolchain.toml`; the extension WASM is now generated from source rather than tracked in Git. `Cargo.lock` records the complete resolved
 graph; upstream constraints imposed by the published Zed API remain intact.
 
 ## Dependency decisions

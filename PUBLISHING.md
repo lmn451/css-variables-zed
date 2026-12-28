@@ -74,10 +74,9 @@
 
 1. Update version in `extension.toml`
 2. Update CHANGELOG.md with release notes
-3. Rebuild WASM:
+3. Build a local WASM artifact (not committed):
    ```bash
    ./scripts/build_wasm.sh
-   cp target/wasm32-wasip2/release/zed_css_variables.wasm extension.wasm
    ```
 4. Run tests:
    ```bash

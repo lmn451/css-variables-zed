@@ -193,15 +193,12 @@ The repository pins a stable Rust toolchain in `rust-toolchain.toml` and the
 build uses the locked dependency graph.
 
 ```bash
-# Build the extension with deterministic compiler paths
+# Build the extension and generate extension.wasm locally
 ./scripts/build_wasm.sh
-
-# Copy WASM to extension root
-cp target/wasm32-wasip2/release/zed_css_variables.wasm extension.wasm
 ```
 
-The build helper remaps repository and Cargo registry paths so the tracked WASM
-can be compared consistently across local machines and CI runners.
+`extension.wasm` is a generated, git-ignored artifact. CI and the Zed registry
+build from the pinned sources; the build helper remaps local compiler paths.
 The WASI Preview 2 component target matches released Zed's extension builder;
 see [dependency migration notes](DEPENDENCY_MIGRATIONS.md) for upstream guidance.
 
@@ -212,8 +209,7 @@ see [dependency migration notes](DEPENDENCY_MIGRATIONS.md) for upstream guidance
 cargo test --locked --lib
 
 # Run integration tests
-# This rebuilds the pinned stable artifact and fails on meaningful differences.
-# Platform-specific WASM `name` metadata is canonicalized before comparison.
+# Builds the current sources and verifies the generated WASM and manifest.
 ./test_extension.sh
 
 # Run clean installation test (validates download capability)

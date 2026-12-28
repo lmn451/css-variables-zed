@@ -18,7 +18,7 @@ jobs:
           toolchain: 1.101.0
           targets: wasm32-wasip2
 
-      - name: Verify extension artifact
+      - name: Build and verify extension from source
         run: ./test_extension.sh
 
       - uses: huacnlee/zed-extension-action@v2

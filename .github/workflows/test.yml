@@ -11,7 +11,6 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
-      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
 
@@ -40,7 +39,7 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', '**/Cargo.lock') }}
 
       - name: Check formatting and lints
         run: |
@@ -49,17 +48,6 @@ jobs:
 
       - name: Run Rust tests
         run: cargo test --locked --lib
-
-      - name: Build WASM
-        run: ./scripts/build_wasm.sh
-
-      - name: Upload WASM for reproducibility diagnosis
-        uses: actions/upload-artifact@v7
-        with:
-          name: wasm-${{ matrix.os }}
-          path: target/wasm32-wasip2/release/zed_css_variables.wasm
-          retention-days: 1
-          if-no-files-found: error
 
       - name: Run integration tests
         run: ./test_extension.sh

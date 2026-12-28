@@ -15,5 +15,7 @@ RUST_COMMIT="$(rustc -vV | sed -n 's/^commit-hash: //p')"
 test -n "$RUST_COMMIT"
 export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${REPO_ROOT}=/workspace --remap-path-prefix=${CARGO_HOME}=/cargo --remap-path-prefix=${RUST_SYSROOT}/lib/rustlib/src/rust=/rustc/${RUST_COMMIT}"
 
-# Keep code partitioning independent of host parallelism and crate ordering.
-CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo build --locked --release --target wasm32-wasip2
+# Build from the locked sources and materialize an ignored local artifact.
+TARGET_DIR="${CARGO_TARGET_DIR:-target}"
+cargo build --locked --release --target wasm32-wasip2 --target-dir "$TARGET_DIR"
+cp "$TARGET_DIR/wasm32-wasip2/release/zed_css_variables.wasm" extension.wasm
